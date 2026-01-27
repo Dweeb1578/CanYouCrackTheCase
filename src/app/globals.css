@@ -1,0 +1,423 @@
+/* Google Fonts - Must be at the very top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+@import "tailwindcss";
+
+:root,
+.light {
+  /* Warm Light Color Palette */
+  --bg-cream: #fef9e7;
+  --bg-light: #fffdf5;
+  --bg-warm: #fdf6e3;
+  --bg-card: #fdf6e3;
+  --accent-gold: #d4a017;
+  --accent-amber: #f5a623;
+  --accent-brown: #8b6914;
+  --text-dark: #3d3d3d;
+  --text-muted: #6a6a6a;
+  --border-tan: #e8dcc4;
+  --danger-red: #c0392b;
+  --success-green: #27ae60;
+  --navbar-bg: #fef9e7;
+  --navbar-border: #d4a017;
+  --nav-text: #5a5040;
+  --nav-text-hover: #8b6914;
+  --nav-active-bg: #d4a017;
+  --nav-active-text: #ffffff;
+
+  --background: var(--bg-cream);
+  --foreground: var(--text-dark);
+}
+
+.dark {
+  /* Dark Mode Color Palette */
+  --bg-cream: #1a1814;
+  --bg-light: #1e1c18;
+  --bg-warm: #252219;
+  --bg-card: #252219;
+  --accent-gold: #f5a623;
+  --accent-amber: #ffb84d;
+  --accent-brown: #c9a227;
+  --text-dark: #f5f0e1;
+  --text-muted: #a8a090;
+  --border-tan: #3d3a32;
+  --danger-red: #e74c3c;
+  --success-green: #2ecc71;
+  --navbar-bg: #1a1814;
+  --navbar-border: #c9a227;
+  --nav-text: #e8d5a3;
+  --nav-text-hover: #ffffff;
+  --nav-active-bg: #c9a227;
+  --nav-active-text: #1a1814;
+
+  --background: var(--bg-cream);
+  --foreground: var(--text-dark);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-gold: #d4a017;
+  --color-accent-amber: #f5a623;
+  --color-bg-cream: #fef9e7;
+  --color-bg-warm: #fdf6e3;
+  --color-text-dark: #3d3d3d;
+  --font-retro: 'Press Start 2P', cursive;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Pixel font class for headers */
+.font-retro {
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* Subtle Paper Texture Overlay */
+.paper-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.02) 100%);
+}
+
+/* 8-bit Consulting Background Elements */
+.consulting-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.consulting-bg::before {
+  content: '📊  💼  📈  💡  🎯  📋';
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.04;
+  white-space: nowrap;
+  animation: float-icons 80s linear infinite;
+  top: 15%;
+  left: -200px;
+}
+
+.consulting-bg::after {
+  content: '🏆  📉  💰  🔍  📝  ⚡';
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.03;
+  white-space: nowrap;
+  animation: float-icons 100s linear infinite reverse;
+  bottom: 25%;
+  right: -200px;
+}
+
+@keyframes float-icons {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+/* Decorative corner pixels */
+.decor-corner-tl,
+.decor-corner-br {
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.05;
+}
+
+.decor-corner-tl {
+  top: 30px;
+  left: 30px;
+  background:
+    linear-gradient(135deg, var(--accent-gold) 3px, transparent 3px),
+    linear-gradient(225deg, var(--accent-gold) 3px, transparent 3px);
+  background-size: 12px 12px;
+}
+
+.decor-corner-br {
+  bottom: 30px;
+  right: 30px;
+  background:
+    linear-gradient(315deg, var(--accent-gold) 3px, transparent 3px),
+    linear-gradient(45deg, var(--accent-gold) 3px, transparent 3px);
+  background-size: 12px 12px;
+}
+
+/* Card Container */
+.card-container {
+  background: var(--bg-light);
+  border: 3px solid var(--border-tan);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.05),
+    0 10px 20px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-amber));
+}
+
+/* Retro Button */
+.retro-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  padding: 14px 28px;
+  border: 3px solid;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.retro-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.retro-btn:active {
+  transform: translateY(0);
+}
+
+.retro-btn-primary {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+  border-color: var(--accent-brown);
+  color: white;
+  box-shadow: 0 3px 0 var(--accent-brown);
+}
+
+.retro-btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-amber), var(--accent-gold));
+}
+
+.retro-btn-secondary {
+  background: var(--bg-light);
+  border-color: var(--border-tan);
+  color: var(--text-dark);
+}
+
+.retro-btn-secondary:hover {
+  background: var(--bg-warm);
+  border-color: var(--accent-gold);
+}
+
+/* Health Bar */
+.health-bar {
+  display: flex;
+  gap: 4px;
+}
+
+.health-heart {
+  width: 24px;
+  height: 24px;
+  transition: all 0.2s;
+}
+
+.health-heart.active {
+  filter: drop-shadow(0 0 4px var(--danger-red));
+}
+
+.health-heart.depleted {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+/* ON AIR Indicator */
+@keyframes pulse-recording {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.on-air {
+  background: var(--danger-red);
+  color: white;
+  padding: 8px 16px;
+  font-size: 10px;
+  border-radius: 4px;
+  animation: pulse-recording 1s infinite;
+}
+
+/* Notepad Styling */
+.retro-notepad {
+  background: var(--bg-light);
+  border: 2px solid var(--border-tan);
+  color: var(--text-dark);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  padding: 16px;
+  resize: none;
+  outline: none;
+  line-height: 1.8;
+  border-radius: 8px;
+}
+
+.retro-notepad::placeholder {
+  color: var(--text-muted);
+}
+
+.retro-notepad:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
+}
+
+/* Timer Display */
+.timer-display {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 28px;
+  color: var(--accent-gold);
+  letter-spacing: 4px;
+}
+
+.timer-warning {
+  color: var(--accent-amber);
+}
+
+.timer-danger {
+  color: var(--danger-red);
+  animation: pulse-recording 0.5s infinite;
+}
+
+/* Typewriter Cursor */
+@keyframes blink-cursor {
+
+  0%,
+  50% {
+    border-color: var(--accent-gold);
+  }
+
+  51%,
+  100% {
+    border-color: transparent;
+  }
+}
+
+.typewriter-cursor {
+  border-right: 3px solid var(--accent-gold);
+  animation: blink-cursor 1s infinite;
+}
+
+/* Utility classes */
+.bg-cream {
+  background-color: var(--bg-cream);
+}
+
+.bg-warm {
+  background-color: var(--bg-warm);
+}
+
+.bg-light {
+  background-color: var(--bg-light);
+}
+
+.bg-gold {
+  background-color: var(--accent-gold);
+}
+
+.bg-amber {
+  background-color: var(--accent-amber);
+}
+
+.text-dark {
+  color: var(--text-dark);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-amber {
+  color: var(--accent-amber);
+}
+
+.text-danger {
+  color: var(--danger-red);
+}
+
+.text-success {
+  color: var(--success-green);
+}
+
+.border-tan {
+  border-color: var(--border-tan);
+}
+
+.border-gold {
+  border-color: var(--accent-gold);
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+/* Gold accent text - darkened for accessibility */
+.gold-text {
+  color: #9a6b15;
+  /* Burnt orange/bronze for better contrast */
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Section headers */
+.section-header {
+  color: var(--accent-brown);
+  border-bottom: 2px solid var(--border-tan);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
