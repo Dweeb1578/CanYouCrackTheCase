@@ -127,11 +127,11 @@ export function Navbar() {
                         ) : (
                             <button
                                 onClick={signInWithGoogle}
-                                disabled={!isConfigured}
-                                className="text-xs px-4 py-2 rounded font-semibold transition-all shadow-sm"
+                                className="text-xs px-4 py-2 rounded font-semibold transition-all shadow-sm opacity-90 hover:opacity-100"
                                 style={{
                                     backgroundColor: 'var(--nav-active-bg)',
-                                    color: 'var(--nav-active-text)'
+                                    color: 'var(--nav-active-text)',
+                                    cursor: 'pointer'
                                 }}
                             >
                                 Sign In
