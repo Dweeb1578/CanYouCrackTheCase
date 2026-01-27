@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { RetroText } from '../_components/RetroText';
@@ -35,7 +35,7 @@ const SILENCE_PENALTY = 5;
 const FILLER_PENALTY = 2;
 const MAX_SPEAKING_TIME = 45000;
 
-export default function ArcadePage() {
+function ArcadeContent() {
     const searchParams = useSearchParams();
     const caseId = searchParams.get('case');
 
@@ -57,6 +57,7 @@ export default function ArcadePage() {
     const [showOnAir, setShowOnAir] = useState(false);
     const [sessionSaved, setSessionSaved] = useState(false);
     const [eloChange, setEloChange] = useState<number | null>(null);
+
 
     const lastSpeechTime = useRef<number>(Date.now());
     const silenceInterval = useRef<NodeJS.Timeout | null>(null);
@@ -455,5 +456,17 @@ export default function ArcadePage() {
                 </div>
             </div>
         </main>
+    );
+}
+
+export default function ArcadePage() {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen bg-[#1a1814] flex items-center justify-center text-[#d4c5a3] font-retro">
+                Loading...
+            </div>
+        }>
+            <ArcadeContent />
+        </Suspense>
     );
 }
