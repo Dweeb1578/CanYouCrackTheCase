@@ -1,0 +1,2 @@
+﻿src/lib/auth/AuthContext.tsx(48,20): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/lib/auth/AuthContext.tsx(48,27): error TS7006: Parameter 'session' implicitly has an 'any' type.

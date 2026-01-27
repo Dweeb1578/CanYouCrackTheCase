@@ -17,7 +17,7 @@ export function useSpeech(): UseSpeechReturn {
     const [interimTranscript, setInterimTranscript] = useState('');
     const [isListening, setIsListening] = useState(false);
     const [isSupported, setIsSupported] = useState(false);
-    const recognitionRef = useRef<SpeechRecognition | null>(null);
+    const recognitionRef = useRef<any | null>(null);
 
     useEffect(() => {
         // Check for browser support
@@ -31,7 +31,7 @@ export function useSpeech(): UseSpeechReturn {
             recognition.interimResults = true;
             recognition.lang = 'en-US';
 
-            recognition.onresult = (event) => {
+            recognition.onresult = (event: any) => {
                 let finalTranscript = '';
                 let interim = '';
 
@@ -50,7 +50,7 @@ export function useSpeech(): UseSpeechReturn {
                 setInterimTranscript(interim);
             };
 
-            recognition.onerror = (event) => {
+            recognition.onerror = (event: any) => {
                 console.error('Speech recognition error:', event.error);
                 if (event.error !== 'no-speech') {
                     setIsListening(false);
@@ -116,7 +116,7 @@ export function useSpeech(): UseSpeechReturn {
 // Type declarations for Web Speech API
 declare global {
     interface Window {
-        SpeechRecognition: typeof SpeechRecognition;
-        webkitSpeechRecognition: typeof SpeechRecognition;
+        SpeechRecognition: any;
+        webkitSpeechRecognition: any;
     }
 }

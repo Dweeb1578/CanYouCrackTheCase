@@ -1,0 +1,7 @@
+src/lib/auth/AuthContext.tsx(48,20): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/lib/auth/AuthContext.tsx(48,27): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/lib/hooks/useSpeech.ts(20,35): error TS2304: Cannot find name 'SpeechRecognition'.
+src/lib/hooks/useSpeech.ts(34,37): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/lib/hooks/useSpeech.ts(53,36): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/lib/hooks/useSpeech.ts(119,35): error TS2304: Cannot find name 'SpeechRecognition'.
+src/lib/hooks/useSpeech.ts(120,41): error TS2304: Cannot find name 'SpeechRecognition'.
